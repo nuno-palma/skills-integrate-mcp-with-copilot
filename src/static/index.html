@@ -10,9 +10,62 @@
     <header>
       <h1>Mergington High School</h1>
       <h2>Extracurricular Activities</h2>
+      <div id="auth-header">
+        <span id="user-info" class="hidden"></span>
+        <button id="logout-btn" class="logout-button hidden">Logout</button>
+        <button id="login-header-btn" class="login-button">Login</button>
+      </div>
     </header>
 
-    <main>
+    <main id="main-content">
+      <!-- Auth Modal -->
+      <div id="auth-modal" class="modal hidden">
+        <div class="modal-content">
+          <span class="close-btn">&times;</span>
+          
+          <!-- Login Form -->
+          <div id="login-form-container">
+            <h3>Login</h3>
+            <form id="login-form">
+              <div class="form-group">
+                <label for="login-email">Email:</label>
+                <input type="email" id="login-email" required placeholder="your-email@mergington.edu" />
+              </div>
+              <div class="form-group">
+                <label for="login-password">Password:</label>
+                <input type="password" id="login-password" required />
+              </div>
+              <button type="submit">Login</button>
+              <p class="auth-toggle">Don't have an account? <a href="#" id="toggle-to-register">Register here</a></p>
+            </form>
+            <div id="login-message" class="hidden"></div>
+          </div>
+
+          <!-- Register Form -->
+          <div id="register-form-container" class="hidden">
+            <h3>Register</h3>
+            <form id="register-form">
+              <div class="form-group">
+                <label for="register-name">Name:</label>
+                <input type="text" id="register-name" placeholder="Your name (optional)" />
+              </div>
+              <div class="form-group">
+                <label for="register-email">Email:</label>
+                <input type="email" id="register-email" required placeholder="your-email@mergington.edu" />
+              </div>
+              <div class="form-group">
+                <label for="register-password">Password:</label>
+                <input type="password" id="register-password" required />
+              </div>
+              <button type="submit">Register</button>
+              <p class="auth-toggle">Already have an account? <a href="#" id="toggle-to-login">Login here</a></p>
+            </form>
+            <div id="register-message" class="hidden"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Activities Section -->
       <section id="activities-container">
         <h3>Available Activities</h3>
         <div id="activities-list">
@@ -21,13 +74,10 @@
         </div>
       </section>
 
-      <section id="signup-container">
+      <!-- Sign Up Section (only visible when logged in) -->
+      <section id="signup-container" class="hidden">
         <h3>Sign Up for an Activity</h3>
         <form id="signup-form">
-          <div class="form-group">
-            <label for="email">Student Email:</label>
-            <input type="email" id="email" required placeholder="your-email@mergington.edu" />
-          </div>
           <div class="form-group">
             <label for="activity">Select Activity:</label>
             <select id="activity" required>
